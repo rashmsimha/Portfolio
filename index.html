@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rashmi Padmanabha — Principal UX Researcher, also Product Designer | Research Strategy · Responsible AI · Accessibility</title>
-<meta name="description" content="Principal UX Researcher (also Product Designer) with 9+ years of dedicated UX research (19 years in UX) and mixed-methods research strategy for enterprise SaaS, Responsible AI, and WCAG-accessible products.">
+<meta name="description" content="Principal UX Researcher (also Product Designer) with 11+ years of dedicated UX research (19 years in UX) and mixed-methods research strategy for enterprise SaaS, Responsible AI, and WCAG-accessible products.">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -133,6 +133,20 @@
   .case-outcomes .l{font-size:.65rem;color:var(--cream-faint);text-transform:uppercase;letter-spacing:.04em}
   .case-link{font-size:.82rem;font-weight:600;color:var(--teal);text-decoration:none}
   @media(max-width:760px){.case-card{grid-template-columns:1fr}.case-img{min-height:180px}}
+
+  /* ENTRY PATHS + CASE FILTER */
+  .path-label{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-faint);margin:1.2rem 0 .2rem}
+  .path-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn-outline{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+  .btn-outline:hover{background:var(--teal);color:var(--on-accent)}
+  @media(max-width:860px){.path-row{justify-content:center}}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem}
+  .filter-btn{font-family:var(--font-body);font-size:.8rem;font-weight:600;padding:.5rem 1.2rem;border-radius:999px;border:1px solid var(--surface-border);background:transparent;color:var(--cream-dim);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+  .filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
+  .case-kind{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
+  .case-kind.design{background:transparent;color:var(--teal)}
+  .case-kind.research{background:var(--cream);border-color:var(--cream);color:var(--navy)}
 
   /* EXPERIENCE */
   .exp-item{border-left:2px solid rgba(58,181,195,.25);padding-left:1.8rem;margin-bottom:2.8rem;position:relative}
@@ -287,7 +301,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#design">More Work</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -310,7 +323,11 @@
       <div class="headline">UX research that decides what gets built, what gets stopped, and when an AI feature can be trusted.</div>
       <p class="intro">I run the research behind digital products that earn trust by explaining themselves — showing the reasoning behind a decision, AI-driven or not, clearly enough that someone can act on it with confidence instead of just trusting a black box.</p>
       <p>11+ years of dedicated UX research within 19 years in UX, across complex products and varied domains, backed by an MA in Behavioural Psychology (completing Feb 2027). I study why people trust, hesitate or give up, and tie every finding to a decision and a business number.</p>
-      <a class="btn" href="#work">View Case Studies →</a>
+      <div class="path-label">Choose your path</div>
+      <div class="path-row">
+        <a class="btn" href="#work" data-view="research">Research work →</a>
+        <a class="btn btn-outline" href="#work" data-view="design">Design work →</a>
+      </div>
     </div>
     <div class="hero-slideshow">
       <div class="slide">
@@ -407,12 +424,19 @@
   <div class="wrap">
     <div class="eyebrow">Selected Work</div>
     <h2 class="section-title">Case Studies</h2>
+    <span id="design"></span>
+    <p class="intro" style="max-width:640px;margin-bottom:1.6rem">Each project is tagged by where the weight sits. <b>Research + Design</b> means I owned both, from discovery through shipped UI. Filter to see the work most relevant to you.</p>
+    <div class="filter-bar" role="group" aria-label="Filter case studies">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button class="filter-btn" type="button" data-filter="research" aria-pressed="false">Research</button>
+      <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">Design</button>
+    </div>
     <div class="case-grid">
 
-      <div class="case-card" onclick="openModal('modal-atom')">
+      <div class="case-card" data-role="both" onclick="openModal('modal-atom')">
         <div class="case-img"><img src="atom.png" alt="Kallik AToM label editor with real-time content locked and role-gated editing"></div>
         <div class="case-body">
-          <div class="case-tags"><span class="case-tag">Enterprise SaaS</span><span class="case-tag">Responsible AI</span><span class="case-tag">Pharma Compliance</span></div>
+          <div class="case-tags"><span class="case-tag case-kind both">Research + Design</span><span class="case-tag">Enterprise SaaS</span><span class="case-tag">Responsible AI</span><span class="case-tag">Pharma Compliance</span></div>
           <h3>Artwork Labelling AToM</h3>
           <div class="role">Principal UX Researcher &amp; Product Designer · 18 Weeks</div>
           <p class="desc"><b>Research:</b> 18 contextual inquiries · stakeholder interviews · card sorting · 2 usability rounds. Unifying 3 disconnected products — an artwork editor, file manager, and early AI validation concept — into 1 governed platform for regulated pharma and FMCG label operations.</p>
@@ -424,10 +448,10 @@
         </div>
       </div>
 
-      <div class="case-card" onclick="openModal('modal-health')">
+      <div class="case-card" data-role="both" onclick="openModal('modal-health')">
         <div class="case-img"><img src="health-web-home.png" alt="Patient health education platform home dashboard with AI symptom check and topic cards"></div>
         <div class="case-body">
-          <div class="case-tags"><span class="case-tag">HealthTech</span><span class="case-tag">AI-Personalised Content</span><span class="case-tag">WCAG 2.2 AA</span></div>
+          <div class="case-tags"><span class="case-tag case-kind both">Research + Design</span><span class="case-tag">HealthTech</span><span class="case-tag">AI-Personalised Content</span><span class="case-tag">WCAG 2.2 AA</span></div>
           <h3>Patient Health Education Platform</h3>
           <div class="role">UX Researcher &amp; Product Designer (also PM) — 6 Months</div>
           <p class="desc"><b>Research:</b> stakeholder &amp; user interviews · 20 discovery sessions · prototype testing · open card sort (n=48) · accessibility audit. Redesigned a consumer health education platform end-to-end — AI-personalised content, mobile-first IA, and WCAG 2.2 accessibility baked into the design system, not bolted on.</p>
@@ -441,21 +465,10 @@
 
       
 
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCT DESIGN WORK -->
-<section id="design">
-  <div class="wrap">
-    <div class="eyebrow">Research &amp; Product Design</div>
-    <h2 class="section-title">From Research to Shipped Product</h2>
-    <p class="intro" style="max-width:640px;margin-bottom:2rem">Work where I owned both the research and the product design, from discovery through flows, wireframes and shipped UI.</p>
-    <div class="case-grid">
-      <div class="case-card" onclick="openModal('modal-access')">
+      <div class="case-card" data-role="design" onclick="openModal('modal-access')">
         <div class="case-img"><img src="visitor-host-real.png" alt="AI-powered visitor host dashboard, Welcome back Rashmi, with pre-register visitor and today's visits"></div>
         <div class="case-body">
-          <div class="case-tags"><span class="case-tag">AI Workplace UX</span><span class="case-tag">Visitor Experience</span><span class="case-tag">Service Design</span></div>
+          <div class="case-tags"><span class="case-tag case-kind design">Design</span><span class="case-tag">AI Workplace UX</span><span class="case-tag">Visitor Experience</span><span class="case-tag">Service Design</span></div>
           <h3>AI-Powered Visitor Experience</h3>
           <div class="role">Mindtree Workplace Experience — Business Analyst + Product Designer</div>
           <p class="desc"><b>Research:</b> stakeholder, receptionist and host interviews · client feedback · task-based usability testing. Turned a fragmented visitor journey into one connected system — AI self check-in, automated access, guided navigation, hospitality, and an on-demand assistant.</p>
@@ -466,10 +479,10 @@
           <span class="case-link">View Case Study →</span>
         </div>
       </div>
-      <div class="case-card" onclick="openModal('modal-propsys')">
+      <div class="case-card" data-role="design" onclick="openModal('modal-propsys')">
           <div class="case-img"><img src="propsys-card.png" alt="PropSys 360 Director of Assets dashboard showing portfolio KPIs and compliance insights"></div>
           <div class="case-body">
-            <div class="case-tags"><span class="case-tag">Enterprise Dashboard</span><span class="case-tag">UK Social Housing</span><span class="case-tag">4 User Roles</span></div>
+            <div class="case-tags"><span class="case-tag case-kind design">Design</span><span class="case-tag">Enterprise Dashboard</span><span class="case-tag">UK Social Housing</span><span class="case-tag">4 User Roles</span></div>
             <h3>PropSys 360</h3>
             <div class="role">NEO Technology Solutions / UK Social Housing — Lead Product UX Designer</div>
             <p class="desc"><b>Research:</b> stakeholder interviews · contextual inquiry and shadowing across 4 roles · service blueprinting. A role-adaptive asset management platform giving four distinct teams the right KPIs, alerts, and actions from one shared data model.</p>
@@ -480,20 +493,20 @@
             <span class="case-link">View Case Study →</span>
           </div>
         </div>
-      <div class="case-card" onclick="openModal('modal-essp')">
+      <div class="case-card" data-role="both" onclick="openModal('modal-essp')">
           <div class="case-img"><img src="essp-dashboard-2.png" alt="Employee self-service portal home screen with favorites, productivity, and app center"></div>
           <div class="case-body">
-            <div class="case-tags"><span class="case-tag">Enterprise Portal</span><span class="case-tag">UX Audit</span><span class="case-tag">Responsive Design</span></div>
+            <div class="case-tags"><span class="case-tag case-kind both">Research + Design</span><span class="case-tag">Enterprise Portal</span><span class="case-tag">UX Audit</span><span class="case-tag">Responsive Design</span></div>
             <h3>Employee Self-Service Portal</h3>
             <div class="role">LTIMindtree ULTIMA Works — UX Researcher &amp; Product Designer</div>
             <p class="desc"><b>Research:</b> stakeholder interviews · session analysis · usability study · quantitative survey. A UX audit and redesign of an enterprise self-service portal — turning tangled navigation and a desktop-only layout into a simplified, mobile-ready, self-serve experience.</p>
             <span class="case-link">View Case Study →</span>
           </div>
         </div>
-      <div class="case-card" onclick="openModal('modal-maci')">
+      <div class="case-card" data-role="design" onclick="openModal('modal-maci')">
           <div class="case-img"><img src="maci-screen1.png" alt="MACI Microsoft Teams chatbot showing quick actions for timesheet, leave, and support"></div>
           <div class="case-body">
-            <div class="case-tags"><span class="case-tag">Conversational AI</span><span class="case-tag">MS Teams Bot</span><span class="case-tag">0 → 1 Product</span></div>
+            <div class="case-tags"><span class="case-tag case-kind design">Design</span><span class="case-tag">Conversational AI</span><span class="case-tag">MS Teams Bot</span><span class="case-tag">0 → 1 Product</span></div>
             <h3>MACI — AI Chatbot Assistant</h3>
             <div class="role">LTIMindtree — UX Research, Wireframing &amp; UI Design</div>
             <p class="desc"><b>Research:</b> stakeholder and user interviews · surveys · usability evaluation of existing platforms. Designed a personal assistant chatbot inside Microsoft Teams, replacing a legacy portal's poor navigation with one guided conversation for timesheets, leave, approvals, and support.</p>
@@ -507,8 +520,6 @@
     </div>
   </div>
 </section>
-
-
 
 <!-- EXPERIENCE -->
 <section class="about" id="experience">
@@ -1774,6 +1785,37 @@
   document.querySelectorAll('.nav-links a').forEach(function(a){
     a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('open'); });
   });
+
+  // Case study filter + role-specific links (?view=research or ?view=design, or #work-research / #work-design)
+  (function(){
+    var btns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.case-card[data-role]');
+    function setFilter(f){
+      if(f !== 'research' && f !== 'design') f = 'all';
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
+      cards.forEach(function(c){
+        var r = c.getAttribute('data-role');
+        c.style.display = (f === 'all' || r === 'both' || r === f) ? '' : 'none';
+      });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ setFilter(b.getAttribute('data-filter')); }); });
+    document.querySelectorAll('[data-view]').forEach(function(a){
+      a.addEventListener('click', function(){ setFilter(a.getAttribute('data-view')); });
+    });
+    function fromUrl(){
+      var v = null;
+      try { v = new URLSearchParams(location.search).get('view'); } catch(e){}
+      var m = /^#work-(research|design)$/.exec(location.hash);
+      if(m) v = m[1];
+      if(v === 'research' || v === 'design'){
+        setFilter(v);
+        var w = document.getElementById('work');
+        if(w){ setTimeout(function(){ w.scrollIntoView(); }, 50); }
+      }
+    }
+    fromUrl();
+    window.addEventListener('hashchange', fromUrl);
+  })();
 
   // Theme toggle — defaults to light, remembers choice where storage is available
   (function(){
